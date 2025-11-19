@@ -1,0 +1,52 @@
+import tkinter as tk
+from tkinter import messagebox
+
+
+def hitung_nilai():
+    try:
+        tugas = float(entry_tugas.get())
+        uts = float(entry_uts.get())
+        uas = float(entry_uas.get())
+
+        nilai_akhir = (tugas * 0.3) + (uts * 0.3) + (uas * 0.4)
+
+        if nilai_akhir >= 75:
+            status = "LULUS 🎉"
+        else:
+            status = "TIDAK LULUS"
+
+        result_label.config(text=f"Nilai Akhir: {nilai_akhir:.2f}\nStatus: {status}")
+
+    except ValueError:
+        messagebox.showerror("Error", "Masukkan angka yang valid!")
+
+window = tk.Tk()
+window.title("Kalkulator Nilai Kelulusan")
+window.geometry("350x300")
+
+title_label = tk.Label(window, text="Kalkulator Nilai & Prediksi Kelulusan",
+                       font=("Arial", 12, "bold"))
+title_label.pack(pady=10)
+
+frame = tk.Frame(window)
+frame.pack()
+
+tk.Label(frame, text="Nilai Tugas (30%):").grid(row=0, column=0, sticky="w")
+entry_tugas = tk.Entry(frame)
+entry_tugas.grid(row=0, column=1)
+
+tk.Label(frame, text="Nilai UTS (30%):").grid(row=1, column=0, sticky="w")
+entry_uts = tk.Entry(frame)
+entry_uts.grid(row=1, column=1)
+
+tk.Label(frame, text="Nilai UAS (40%):").grid(row=2, column=0, sticky="w")
+entry_uas = tk.Entry(frame)
+entry_uas.grid(row=2, column=1)
+
+btn = tk.Button(window, text="Hitung Nilai", command=hitung_nilai, bg="lightblue")
+btn.pack(pady=10)
+
+result_label = tk.Label(window, text="", font=("Arial", 11))
+result_label.pack(pady=10)
+
+window.mainloop()
